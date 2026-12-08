@@ -3,7 +3,7 @@ export function GoogleButton({ label, onClick }: { label: string; onClick?: () =
     <button
       type="button"
       onClick={onClick}
-      className="flex h-11 w-full items-center justify-center gap-3 rounded-lg border border-bd bg-white font-semibold text-tx1 transition hover:bg-sf2 focus-visible:outline-2 focus-visible:outline-pr"
+      className="flex h-11 w-full items-center justify-center gap-3 cursor-pointer rounded-[14px] border border-bd2 bg-menu text-[14px] font-semibold text-tx1 transition hover:border-pr focus-visible:outline-2 focus-visible:outline-pr"
     >
       <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden>
         <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z" />

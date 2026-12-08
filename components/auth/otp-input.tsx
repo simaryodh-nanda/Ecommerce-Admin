@@ -35,7 +35,7 @@ export function OtpInput({ value, onChange, length = 6, error }: { value: string
             const t = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, length);
             if (t) { e.preventDefault(); onChange(t); refs.current[Math.min(t.length, length - 1)]?.focus(); }
           }}
-          className={`h-12 w-full min-w-0 rounded-lg border text-center text-lg font-semibold text-tx1 outline-none transition focus:border-pr focus:ring-2 focus:ring-pr/20 ${error ? "border-dg" : "border-bd"}`}
+          className={`h-12 w-full min-w-0 rounded-[12px] border bg-menu text-center text-lg font-semibold text-tx1 outline-none transition focus:border-pr focus:ring-2 focus:ring-pr/20 ${error ? "border-dg" : "border-bd2"}`}
         />
       ))}
     </div>

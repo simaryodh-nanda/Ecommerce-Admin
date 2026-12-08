@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chromium-cli --session admin-compare)",
+      "Read(//usr/**)",
+      "Bash(command -v playwright)",
+      "Bash(playwright --version)",
+      "PowerShell(cd \"e:\\\\Documents\\\\Documents\\\\Ecommerce-Admin\"; npx tsc --noEmit 2>&1 | Where-Object { $_ -notmatch \"npm warn\" })",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:6700/login)",
+      "Bash(grep -v \"npm warn\\\\|always-auth\\\\|^At \\\\|^+ \\\\|CategoryInfo\\\\|FullyQualified\\\\|NativeCommandError\\\\|^ *$\\\\|~~~\\\\|working in the next\" \"C:/Users/lenovo/AppData/Local/Temp/claude/s/002800608101/scratchpad/dev.log\")",
+      "Bash(md5sum \"E-commerce Admin Dashboard Design – Store Admin\"*.html)"
+    ]
+  }
+}

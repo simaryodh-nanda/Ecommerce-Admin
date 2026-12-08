@@ -1,71 +1,52 @@
-export const NAV = [
-  { t: "Overview", items: ["Dashboard", "Calendar"] },
-  { t: "Store management", items: ["Products", "Categories", "Inventory", "Orders", "Shopping carts", "Customers"] },
-  { t: "Sales & marketing", items: ["Discounts & coupons", "Promotions", "Abandoned carts", "Marketing campaigns"] },
-  { t: "Finance", items: ["Payments", "Transactions", "Invoices", "Refunds"] },
-  { t: "Fulfillment", items: ["Shipping", "Delivery management", "Returns & exchanges"] },
-  { t: "Analytics", items: ["Sales reports", "Product reports", "Customer reports", "Revenue reports"] },
-  { t: "Administration", items: ["Staff & roles", "Store settings", "Notifications", "Help & support"] },
+export type NavItem = { t: string; href: string };
+export type NavGroup = { t: string; badge?: number; items: NavItem[] };
+
+export const NAV: NavGroup[] = [
+  { t: "Overview", items: [{ t: "Dashboard", href: "/" }, { t: "Calendar", href: "/calendar" }] },
+  { t: "Store management", badge: 11, items: [
+    { t: "Products", href: "/products" }, { t: "Categories", href: "/categories" }, { t: "Inventory", href: "/inventory" },
+    { t: "Orders", href: "/orders" }, { t: "Shopping carts", href: "/carts" }, { t: "Customers", href: "/customers" }, { t: "Reviews", href: "/reviews" },
+  ] },
+  { t: "Sales & marketing", badge: 3, items: [
+    { t: "Chat assistant", href: "/chat" }, { t: "Online store", href: "/online-store" }, { t: "Discounts & coupons", href: "/discounts" },
+    { t: "Promotions", href: "/promotions" }, { t: "Abandoned carts", href: "/abandoned-carts" }, { t: "Marketing campaigns", href: "/campaigns" },
+  ] },
+  { t: "Finance", badge: 1, items: [
+    { t: "Payments", href: "/payments" }, { t: "Transactions", href: "/transactions" }, { t: "Invoices", href: "/invoices" }, { t: "Refunds", href: "/refunds" },
+  ] },
+  { t: "Fulfillment", badge: 1, items: [
+    { t: "Shipping", href: "/shipping" }, { t: "Delivery management", href: "/delivery" }, { t: "Returns & exchanges", href: "/returns" },
+  ] },
+  { t: "Analytics", items: [
+    { t: "Sales reports", href: "/reports/sales" }, { t: "Product reports", href: "/reports/products" },
+    { t: "Customer reports", href: "/reports/customers" }, { t: "Revenue reports", href: "/reports/revenue" },
+  ] },
+  { t: "Administration", badge: 5, items: [
+    { t: "Staff & roles", href: "/staff" }, { t: "Brand studio", href: "/brand" }, { t: "Store settings", href: "/settings" },
+    { t: "Notifications", href: "/notifications" }, { t: "Help & support", href: "/help" },
+  ] },
 ];
 
-export const KPIS = [
-  { label: "Total revenue", value: "₹10.28 L", delta: "↑ 14.4%", note: "vs previous 30 days", tone: "ok", spark: [5, 3, 6, 4, 7, 5, 6, 7, 4, 5, 8] },
-  { label: "Total orders", value: "454", delta: "↑ 13.2%", note: "vs previous 30 days", tone: "ok", spark: [6, 4, 7, 3, 6, 5, 7, 6, 4, 5, 8] },
-  { label: "Average order value", value: "₹2,265", delta: "↑ 1.1%", note: "vs previous 30 days", tone: "ok", spark: [5, 7, 6, 4, 6, 5, 7, 5, 6, 7, 4] },
-  { label: "Total customers", value: "1,286", delta: "+141 new", note: "↑ 13.7% new vs prev.", tone: "ok", spark: [1, 2, 3, 3, 4, 5, 6, 6, 7, 8, 9] },
-  { label: "Pending orders", value: "2", delta: "Needs action", note: "1 COD to confirm", tone: "wn" },
-  { label: "Total products", value: "14", delta: "11 live", note: "2 drafts for Drop 02", tone: "ok" },
-];
+export const navLabel = (path: string) => NAV.flatMap((g) => g.items).find((i) => i.href === path)?.t;
 
-// 30 daily points ending 1 Nov
-export const SALES = Array.from({ length: 30 }, (_, i) => {
-  const r = Math.sin(i * 1.7) * 0.5 + Math.cos(i * 0.9) * 0.5;
-  const revenue = Math.round(34000 + r * 8000 + i * 120);
-  return { revenue, orders: Math.round(revenue / 2265) };
-});
+export const REVENUE_KPI = {
+  value: "₹10.28 L",
+  delta: "↑ 14.4%",
+  // 28 daily bars (% heights) from the design's revenue sparkline
+  spark: [79.2, 85.6, 70.8, 88.3, 68.7, 71.2, 98.3, 66.6, 87.1, 80.2, 84.2, 90.1, 70.8, 99.5, 62.7, 77.2, 62.8, 84.5, 66.1, 87.7, 78, 86.6, 87.7, 78, 65.1, 69, 85.6, 100],
+};
 
-export const REVENUE_ROWS = [
-  { label: "Gross sales", value: "₹11,00,455" },
-  { label: "Discounts", value: "−₹71,992", tone: "neg" },
-  { label: "Returns & refunds", value: "−₹28,797", tone: "neg" },
-  { label: "Shipping collected", value: "₹17,252" },
-  { label: "GST included (12%)", value: "₹1,07,107", tone: "muted" },
-  { label: "Net sales", value: "₹10,16,917", tone: "bold" },
-];
-export const REVENUE_SPLIT = [
-  { label: "Net", pct: 89, bg: "bg-pr", stroke: "stroke-pr" },
-  { label: "Discounts", pct: 6, bg: "bg-wn", stroke: "stroke-wn" },
-  { label: "Refunds", pct: 3, bg: "bg-dg", stroke: "stroke-dg" },
-  { label: "Shipping", pct: 2, bg: "bg-info", stroke: "stroke-info" },
-];
+export const KPI_TILES = [
+  { label: "All orders", value: "21", badge: "last 30 days", tone: "",   ic: "M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" },
+  { label: "Pending",    value: "3",  badge: "14% of orders", tone: "dg", ic: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2" },
+  { label: "In transit", value: "5",  badge: "24% of orders", tone: "wn", ic: "M1 3h15v13H1zM16 8h4l3 3v5h-7zM5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" },
+  { label: "Delivered",  value: "9",  badge: "43% of orders", tone: "ok", ic: "M20 6L9 17l-5-5" },
+] as const;
 
-export const ORDERS = [
-  { id: "FS-10482", name: "Aarav Mehta", at: "1 Nov, 10:42", total: "₹3,047", pay: "Paid", status: "Pending" },
-  { id: "FS-10481", name: "Ishita Nair", at: "1 Nov, 09:15", total: "₹1,898", pay: "Paid", status: "Confirmed" },
-  { id: "FS-10479", name: "Bombay Closet Co.", at: "31 Oct, 16:30", total: "₹25,544", pay: "Partially Paid", status: "Processing" },
-  { id: "FS-10478", name: "Diya Sharma", at: "31 Oct, 13:02", total: "₹2,628", pay: "Paid", status: "Packed" },
-  { id: "FS-10477", name: "Rohan Kapoor", at: "30 Oct, 19:44", total: "₹2,997", pay: "Paid", status: "Shipped" },
+export const FUNNEL = [
+  { label: "Store visits",     ic: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", value: "17,462", pct: 100,  sub: "sessions",  bar: "bg-pr" },
+  { label: "Added to cart",    ic: "M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM20 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6", value: "2,162", pct: 35.2, sub: "−88% drop", bar: "bg-pr" },
+  { label: "Reached checkout", ic: "M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM2 10h20M6 15h4", value: "709", pct: 20.2, sub: "−67% drop", bar: "bg-pr" },
+  { label: "Paid orders",      ic: "M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0", value: "454", pct: 16.1, sub: "−36% drop", bar: "bg-ok" },
 ];
-
-export const STATUS = [
-  { label: "Delivered", n: 281, bg: "bg-ok", stroke: "stroke-ok" },
-  { label: "Shipped", n: 59, bg: "bg-pr", stroke: "stroke-pr" },
-  { label: "Processing", n: 41, bg: "bg-info", stroke: "stroke-info" },
-  { label: "Pending", n: 27, bg: "bg-wn", stroke: "stroke-wn" },
-  { label: "Cancelled", n: 27, bg: "bg-tx3", stroke: "stroke-tx3" },
-  { label: "Returned", n: 18, bg: "bg-dg", stroke: "stroke-dg" },
-];
-
-export const BEST = [
-  { name: "Patron of Nothing Tee", units: 142 },
-  { name: "Bone Long Sleeve", units: 98 },
-  { name: "Saint Graphic Tee", units: 76 },
-  { name: "Front Print Tee", units: 61 },
-  { name: "Halo Hoodie", units: 44 },
-];
-
-export const LOW = [
-  { name: "Patron of Nothing Tee", note: "16 units left across 5 sizes", tag: "Low stock" },
-  { name: "Halo Hoodie · L", note: "3 left", tag: "Low stock" },
-  { name: "Bone Long Sleeve · XL", note: "0 left", tag: "Out of stock" },
-];
+export const CONVERSION = "2.6%";

@@ -12,8 +12,8 @@ type Profile = { name: string; email: string; store: string; role: string };
 //  POST /auth/otp/send {mobile}  ·  POST /auth/otp/verify {mobile, otp}  ·  GET /me
 const MOCK_PROFILE: Profile = { name: "Kiara F.", email: "kiara@fallensaints.in", store: "Fallen Saints", role: "Store admin" };
 
-const input = "h-11 w-full rounded-lg border border-bd bg-white px-3 text-tx1 outline-none transition placeholder:text-tx3 focus:border-pr focus:ring-2 focus:ring-pr/20";
-const primary = "h-11 w-full rounded-lg bg-pr font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pr";
+const input = "h-11 w-full rounded-[10px] border border-bd2 bg-menu px-3 text-[14px] text-tx1 outline-none transition placeholder:text-tx3 focus:border-pr focus:ring-2 focus:ring-pr/20";
+const primary = "h-11 w-full cursor-pointer rounded-[14px] border-0 bg-pr text-[14px] font-semibold text-prt transition hover:bg-prh disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pr";
 
 export function MobileFlow({ mode }: { mode: "login" | "signup" }) {
   const isSignup = mode === "signup";
@@ -52,15 +52,15 @@ export function MobileFlow({ mode }: { mode: "login" | "signup" }) {
     <>
       {step === "mobile" && (
         <>
-          <h1 className="m-0 text-2xl font-bold text-tx1">{isSignup ? "Create your account" : "Welcome back"}</h1>
-          <p className="mb-6 mt-1 text-tx2">{isSignup ? "Set up admin access for your store." : "Sign in to manage your store."}</p>
+          <h1 className="m-0 text-[26px] font-normal leading-[1.15] tracking-[-.025em] text-tx1">{isSignup ? "Create your account" : "Welcome back"}</h1>
+          <p className="mb-6 mt-1 text-[13.5px] text-tx2">{isSignup ? "Set up admin access for your store." : "Sign in to manage your store."}</p>
           <GoogleButton label={isSignup ? "Sign up with Google" : "Continue with Google"} onClick={google} />
           <OrDivider>or use your mobile number</OrDivider>
           <form onSubmit={(e) => { e.preventDefault(); if (validMobile) sendOtp(); }} className="space-y-4">
             <label className="block">
-              <span className="mb-1.5 block font-medium text-tx1">Mobile number</span>
+              <span className="mb-1.5 block text-[13px] font-medium text-tx1">Mobile number</span>
               <div className="flex gap-2">
-                <span className="grid h-11 place-items-center rounded-lg border border-bd bg-sf2 px-3 font-medium text-tx1">+91</span>
+                <span className="grid h-11 place-items-center rounded-[10px] border border-bd2 bg-sf px-3 font-medium text-tx1">+91</span>
                 <input
                   className={input}
                   inputMode="numeric"
@@ -82,10 +82,10 @@ export function MobileFlow({ mode }: { mode: "login" | "signup" }) {
       {step === "otp" && (
         <>
           <button onClick={() => setStep("mobile")} className="mb-6 text-tx2 hover:text-tx1">← Back</button>
-          <h1 className="m-0 text-2xl font-bold text-tx1">Verify your number</h1>
-          <p className="mb-6 mt-1 text-tx2">
+          <h1 className="m-0 text-[26px] font-normal leading-[1.15] tracking-[-.025em] text-tx1">Verify your number</h1>
+          <p className="mb-6 mt-1 text-[13.5px] text-tx2">
             Enter the 6-digit code sent to <b className="text-tx1">+91 {mobile}</b>{" "}
-            <button onClick={() => setStep("mobile")} className="font-semibold text-pr hover:underline">Change</button>
+            <button onClick={() => setStep("mobile")} className="font-semibold text-prx hover:underline">Change</button>
           </p>
           <form onSubmit={(e) => { e.preventDefault(); if (otp.length === 6) verify(); }} className="space-y-4">
             <OtpInput value={otp} onChange={(v) => { setOtp(v); setOtpError(false); }} error={otpError} />
@@ -94,7 +94,7 @@ export function MobileFlow({ mode }: { mode: "login" | "signup" }) {
           </form>
           <p className="mt-4 text-center text-tx2">
             {seconds > 0 ? `Resend code in 0:${String(seconds).padStart(2, "0")}` : (
-              <button onClick={sendOtp} className="font-semibold text-pr hover:underline">Resend OTP</button>
+              <button onClick={sendOtp} className="font-semibold text-prx hover:underline">Resend OTP</button>
             )}
           </p>
         </>
@@ -102,17 +102,17 @@ export function MobileFlow({ mode }: { mode: "login" | "signup" }) {
 
       {step === "details" && (
         <>
-          <h1 className="m-0 text-2xl font-bold text-tx1">Tell us about you</h1>
-          <p className="mb-6 mt-1 text-tx2">Mobile verified ✓ — just a few details to finish.</p>
+          <h1 className="m-0 text-[26px] font-normal leading-[1.15] tracking-[-.025em] text-tx1">Tell us about you</h1>
+          <p className="mb-6 mt-1 text-[13.5px] text-tx2">Mobile verified ✓ — just a few details to finish.</p>
           <form onSubmit={(e) => { e.preventDefault(); setStep("done"); }} className="space-y-4">
             {([["name", "Full name", "text", "Kiara F."], ["email", "Work email", "email", "you@fallensaints.in"], ["store", "Store name", "text", "Fallen Saints"]] as const).map(([k, label, type, ph]) => (
               <label key={k} className="block">
-                <span className="mb-1.5 block font-medium text-tx1">{label}</span>
+                <span className="mb-1.5 block text-[13px] font-medium text-tx1">{label}</span>
                 <input required type={type} placeholder={ph} className={input} value={profile[k]} onChange={(e) => setProfile({ ...profile, [k]: e.target.value })} />
               </label>
             ))}
             <label className="block">
-              <span className="mb-1.5 block font-medium text-tx1">Role</span>
+              <span className="mb-1.5 block text-[13px] font-medium text-tx1">Role</span>
               <select className={input} value={profile.role} onChange={(e) => setProfile({ ...profile, role: e.target.value })}>
                 <option>Store admin</option><option>Manager</option><option>Inventory</option><option>Support</option>
               </select>
@@ -125,9 +125,9 @@ export function MobileFlow({ mode }: { mode: "login" | "signup" }) {
       {step === "done" && (
         <>
           <div className="mb-5 grid h-12 w-12 place-items-center rounded-full bg-oks text-xl text-okt">✓</div>
-          <h1 className="m-0 text-2xl font-bold text-tx1">{isSignup ? "You're all set" : `Welcome back, ${profile.name.split(" ")[0]}`}</h1>
-          <p className="mb-6 mt-1 text-tx2">{isSignup ? "Your account is ready." : "We found your account."}</p>
-          <dl className="m-0 divide-y divide-bd rounded-xl border border-bd">
+          <h1 className="m-0 text-[26px] font-normal leading-[1.15] tracking-[-.025em] text-tx1">{isSignup ? "You're all set" : `Welcome back, ${profile.name.split(" ")[0]}`}</h1>
+          <p className="mb-6 mt-1 text-[13.5px] text-tx2">{isSignup ? "Your account is ready." : "We found your account."}</p>
+          <dl className="m-0 divide-y divide-bd2 rounded-[14px] border border-bd2 bg-menu">
             {([["Name", profile.name], ["Email", profile.email], ["Mobile", mobile ? `+91 ${mobile}` : "—"], ["Store", profile.store], ["Role", profile.role]] as const).map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 px-4 py-3">
                 <dt className="text-tx2">{k}</dt>
