@@ -3,6 +3,7 @@ import { AdminPage } from "@/components/admin-page";
 import { ProductForm } from "@/components/product-form";
 
 export default function Page() {
+
   return (
     <AdminPage>
       <Suspense>

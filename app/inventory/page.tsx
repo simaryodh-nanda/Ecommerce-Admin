@@ -4,6 +4,7 @@ import { ListPage } from "@/components/list-page";
 import { inventory } from "@/lib/lists/inventory";
 
 export default function Page() {
+
   return (
     <AdminPage>
       <ListPage spec={inventory} />

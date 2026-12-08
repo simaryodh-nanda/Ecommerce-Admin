@@ -5,6 +5,7 @@ import { MobileFlow } from "@/components/auth/mobile-flow";
 export const metadata: Metadata = { title: "Create account — Fallen Saints" };
 
 export default function SignupPage() {
+
   return (
     <AuthLayout>
       <MobileFlow mode="signup" />

@@ -18,10 +18,12 @@ const primary = "h-11 w-full cursor-pointer rounded-[14px] border-0 bg-pr text-[
 export function MobileFlow({ mode }: { mode: "login" | "signup" }) {
   const isSignup = mode === "signup";
   const router = useRouter();
+
   const enter = async () => {
     await fetch("/api/session", { method: "POST" });
     router.replace("/");
   };
+
   const [step, setStep] = useState<Step>("mobile");
   const [mobile, setMobile] = useState("");
   const [otp, setOtp] = useState("");
@@ -37,12 +39,14 @@ export function MobileFlow({ mode }: { mode: "login" | "signup" }) {
 
   const validMobile = /^[6-9]\d{9}$/.test(mobile);
   const sendOtp = () => { setOtp(""); setOtpError(false); setSeconds(30); setStep("otp"); };
+
   const verify = () => {
     // mock: any 6 digits except 000000 passes
     if (otp === "000000") return setOtpError(true);
     if (isSignup) setStep("details");
     else { setProfile(MOCK_PROFILE); setStep("done"); }
   };
+
   const google = () => {
     setProfile(isSignup ? { name: "Kiara F.", email: "kiara@gmail.com", store: "", role: "Store admin" } : MOCK_PROFILE);
     setStep(isSignup ? "details" : "done");

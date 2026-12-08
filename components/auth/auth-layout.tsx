@@ -9,6 +9,7 @@ const STATS = [
 ];
 
 export function AuthLayout({ children }: { children: React.ReactNode }) {
+
   return (
     <div className="grid min-h-[calc(100vh/var(--z))] gap-3 p-3 lg:grid-cols-[minmax(0,1fr)_520px]">
       <Lamp />
@@ -58,6 +59,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
 }
 
 export function AuthSwitch({ mode }: { mode: "login" | "signup" }) {
+
   return (
     <p className="mt-8 text-center text-[13px] text-tx2">
       {mode === "login" ? "New to the admin panel? " : "Already have an account? "}

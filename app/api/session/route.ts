@@ -7,11 +7,13 @@ const COOKIE = "fs_session";
 export async function POST() {
   const res = NextResponse.json({ ok: true });
   res.cookies.set(COOKIE, "mock-session", { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 8 });
+
   return res;
 }
 
 export async function DELETE() {
   const res = NextResponse.json({ ok: true });
   res.cookies.delete(COOKIE);
+
   return res;
 }

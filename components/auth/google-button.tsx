@@ -1,4 +1,5 @@
 export function GoogleButton({ label, onClick }: { label: string; onClick?: () => void }) {
+
   return (
     <button
       type="button"
@@ -17,6 +18,7 @@ export function GoogleButton({ label, onClick }: { label: string; onClick?: () =
 }
 
 export function OrDivider({ children }: { children: React.ReactNode }) {
+
   return (
     <div className="my-6 flex items-center gap-3 text-xs text-tx3">
       <span className="h-px flex-1 bg-bd" />

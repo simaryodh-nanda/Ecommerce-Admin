@@ -2,14 +2,24 @@ import { Suspense } from "react";
 import { AdminPage } from "@/components/admin-page";
 import { CustomerDetail } from "@/components/detail-pages";
 
-type P = { params: Promise<{ id: string }> };
+type Param = { params: Promise<{ id: string }> };
 
 // Dynamic route: the shell reads the URL (usePathname), so it must stream inside Suspense.
-async function Body({ params }: P) {
+async function Body({ params }: Param) {
   const { id } = await params;
-  return (<AdminPage><CustomerDetail id={Number(id)} /></AdminPage>);
+
+  return (
+    <AdminPage>
+      <CustomerDetail id={Number(id)} />
+    </AdminPage>
+  );
 }
 
-export default function Page({ params }: P) {
-  return (<Suspense><Body params={params} /></Suspense>);
+export default function Page({ params }: Param) {
+
+  return (
+    <Suspense>
+      <Body params={params} />
+    </Suspense>
+  );
 }

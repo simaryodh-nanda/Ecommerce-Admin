@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+
   return (
     <html lang="en" className={`${manrope.variable} ${archivo.variable} ${serif.variable} h-full`} suppressHydrationWarning>
       <body className="min-h-full">{children}</body>

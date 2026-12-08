@@ -4,6 +4,7 @@ import { ListPage } from "@/components/list-page";
 import { staffRoles } from "@/lib/lists/staff-roles";
 
 export default function Page() {
+
   return (
     <AdminPage>
       <ListPage spec={staffRoles} />
